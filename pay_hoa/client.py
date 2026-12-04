@@ -77,6 +77,8 @@ class PayHOA:
                           "X-XSRF-TOKEN": self.__last_xsrf_token
                       })
 
+        if not response.ok:
+            print(f"PayHOA error {response.status_code}: {response.text}")
         response.raise_for_status()
         self.extract_and_update_cookies(response)
         time.sleep(2.5)
